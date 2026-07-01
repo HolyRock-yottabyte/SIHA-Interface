@@ -1,0 +1,176 @@
+<!DOCTYPE html><html><head>
+<meta charset="utf-8">
+<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script
+ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+<style>
+  body,html{margin:0;padding:0;background:#070B14;}
+  #map{width:100%;height:100vh;}
+  .info{
+    position:absolute;bottom:8px;left:8px;
+    background:rgba(7,11,20,.88);
+    border-left:3px solid #00C8F0;
+    border-radius:5px;padding:6px 10px;
+    font:11px 'Segoe UI',sans-serif;
+    color:#DCF0FF;z-index:1000;
+  }
+  .info b{color:#00C8F0;}
+</style></head><body>
+<div id="map"></div>
+<div class="info">
+  <b>LAT</b> <span id="la">--</span> &nbsp;
+  <b>LON</b> <span id="lo">--</span><br>
+  <b>ALT</b> <span id="al">--</span>m &nbsp;
+  <b>SPD</b> <span id="sp">--</span>m/s
+</div>
+<script>
+var map=L.map('map',{zoomControl:false})
+  .setView([41.508775,36.118335],15);
+L.control.zoom({position:'topright'}).addTo(map);
+L.control.scale({imperial:false,
+  position:'bottomright'}).addTo(map);
+
+var osm=L.tileLayer(
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  {attribution:'OSM',maxZoom:19});
+var sat=L.tileLayer(
+  'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+  {attribution:'Google',maxZoom:20});
+osm.addTo(map);
+L.control.layers(
+  {'Harita':osm,'Uydu':sat},{},{position:'topright'})
+  .addTo(map);
+
+// İHA ikonu
+function mkIcon(hdg,color){
+  color=color||'#00C8F0';
+  return L.divIcon({className:'',
+    iconSize:[40,40],iconAnchor:[20,20],
+    html:`<div style="width:40px;height:40px;
+      display:flex;align-items:center;
+      justify-content:center;
+      transform:rotate(${hdg}deg)">
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <defs><radialGradient id="g${color.slice(1)}">
+        <stop offset="0%" stop-color="${color}"
+              stop-opacity=".5"/>
+        <stop offset="100%" stop-color="${color}"
+              stop-opacity="0"/>
+      </radialGradient></defs>
+      <circle cx="20" cy="20" r="16"
+        fill="url(#g${color.slice(1)})"/>
+      <polygon points="20,5 25,32 20,28 15,32"
+        fill="${color}" stroke="#fff"
+        stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="3" fill="#fff"/>
+    </svg></div>`});
+}
+
+// Kendi drone'umuz
+var drone=L.marker([41.508775,36.118335],
+  {icon:mkIcon(0)}).addTo(map);
+drone.bindPopup(
+  '<b style="color:#00C8F0">BÜRKÜT-VTOL</b>');
+
+// Yol çizgisi
+var path=L.polyline([],{
+  color:'#00C8F0',weight:2,
+  opacity:.6,dashArray:'6 4'}).addTo(map);
+var pathPts=[];
+
+// Diğer takımlar
+var teams={};
+
+// Waypoint'ler
+var wps=[];
+var homeM=null;
+var geoF=null;
+
+function updateDrone(lat,lon,hdg,alt,spd){
+  drone.setLatLng([lat,lon]);
+  drone.setIcon(mkIcon(hdg));
+  pathPts.push([lat,lon]);
+  if(pathPts.length>300)pathPts.shift();
+  path.setLatLngs(pathPts);
+  drone.setPopupContent(
+    `<b style="color:#00C8F0">BÜRKÜT-VTOL</b><br>
+     ${lat.toFixed(6)}, ${lon.toFixed(6)}<br>
+     Alt: ${alt.toFixed(1)}m &nbsp;
+     Hız: ${spd.toFixed(1)}m/s<br>
+     HDG: ${hdg.toFixed(0)}°`);
+  document.getElementById('la').textContent=
+    lat.toFixed(5);
+  document.getElementById('lo').textContent=
+    lon.toFixed(5);
+  document.getElementById('al').textContent=
+    alt.toFixed(1);
+  document.getElementById('sp').textContent=
+    spd.toFixed(1);
+}
+
+function updateTeam(no,lat,lon,alt,spd){
+  var colors=['#FF6B35','#7B2FFF','#FFB800',
+              '#00FF88','#FF3B5C'];
+  var col=colors[no%colors.length];
+  if(teams[no]){
+    teams[no].setLatLng([lat,lon]);
+    teams[no].setIcon(mkIcon(0,col));
+  }else{
+    teams[no]=L.marker([lat,lon],
+      {icon:mkIcon(0,col)}).addTo(map);
+    teams[no].bindPopup(
+      `<b style="color:${col}">Takım ${no}</b>`);
+  }
+  teams[no].setPopupContent(
+    `<b style="color:${col}">Takım ${no}</b><br>
+     Alt:${alt.toFixed(1)}m Hız:${spd.toFixed(1)}m/s`);
+}
+
+function centerDrone(){
+  map.setView(drone.getLatLng(),map.getZoom());}
+function setHome(lat,lon){
+  if(homeM)map.removeLayer(homeM);
+  homeM=L.marker([lat,lon],{icon:L.divIcon({
+    className:'',iconSize:[28,28],iconAnchor:[14,28],
+    html:'<div style="font-size:26px">🏠</div>'
+  })}).addTo(map);
+  homeM.bindPopup('<b>Home</b>');
+}
+function addWP(lat,lon,alt,idx){
+  var m=L.marker([lat,lon],{icon:L.divIcon({
+    className:'',iconSize:[26,26],iconAnchor:[13,13],
+    html:`<div style="background:#6C25E8;color:#fff;
+     border-radius:50%;width:26px;height:26px;
+     display:flex;align-items:center;
+     justify-content:center;font-weight:bold;
+     font-size:11px;border:2px solid #fff">
+     ${idx+1}</div>`
+  })}).addTo(map);
+  m.bindPopup(
+    `<b>WP${idx+1}</b><br>${lat.toFixed(5)},
+    ${lon.toFixed(5)}<br>Alt:${alt}m`);
+  wps.push(m);
+}
+function clearWPs(){
+  wps.forEach(m=>map.removeLayer(m));wps=[];}
+function setGeo(coords){
+  if(geoF)map.removeLayer(geoF);
+  if(coords&&coords.length>0)
+    geoF=L.polygon(coords,{
+      color:'#F02848',fillColor:'#F02848',
+      fillOpacity:.1,weight:2,
+      dashArray:'8 4'}).addTo(map);
+}
+function clearPath(){
+  pathPts=[];path.setLatLngs([]);}
+function goTo(lat,lon){
+  map.setView([lat,lon],16);}
+map.on('mousemove',function(e){
+  document.getElementById('la').textContent=
+    e.latlng.lat.toFixed(5);
+  document.getElementById('lo').textContent=
+    e.latlng.lng.toFixed(5);
+});
+</script></body></html>

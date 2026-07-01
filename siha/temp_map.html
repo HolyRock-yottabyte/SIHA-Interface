@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head>
+<!DOCTYPE html><html><head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+body,html{margin:0;padding:0;background:#0A0E1A;}
+#map{width:100%;height:100vh;}
+.info-box{
+  position:absolute;bottom:10px;left:10px;
+  background:rgba(10,14,26,.85);
+  border-left:3px solid #00D4FF;
+  padding:8px 12px;font-size:11px;color:#E8F4FD;
+}
+</style></head><body>
+
+<div id="map"></div>
+<div class="info-box">
+LAT: <span id="lat">--</span> |
+LON: <span id="lon">--</span><br>
+ALT: <span id="alt">--</span> |
+SPD: <span id="spd">--</span>
+</div>
+
+<script>
+
+/* === TEK KAYNAK KOORDİNAT === */
+const ORIGIN = {
+  lat: 36.7872,
+  lon: 34.6055
+};
+
+/* === MAP === */
+var map = L.map('map').setView([ORIGIN.lat, ORIGIN.lon], 18);
+
+L.tileLayer('https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+  maxZoom:20
+}).addTo(map);
+
+/* === DRONE ICON === */
+function mkDroneIcon(hdg){
+  return L.divIcon({
+    className:'',
+    iconSize:[40,40],
+    iconAnchor:[20,20],
+    html:`<div style="transform:rotate(${hdg}deg);font-size:28px">✈️</div>`
+  });
+}
+
+/* === DRONE === */
+var drone = L.marker([ORIGIN.lat, ORIGIN.lon], {
+  icon: mkDroneIcon(0)
+}).addTo(map);
+
+/* === PATH === */
+var pathCoords = [[ORIGIN.lat, ORIGIN.lon]];
+var path = L.polyline(pathCoords,{color:'#00D4FF'}).addTo(map);
+
+/* === HOME === */
+var home = L.marker([ORIGIN.lat, ORIGIN.lon]).addTo(map)
+  .bindPopup("HOME");
+
+/* === HER ŞEYİ RESETLEYEN FONKSİYON === */
+function resetAllToOrigin(){
+  drone.setLatLng([ORIGIN.lat, ORIGIN.lon]);
+  home.setLatLng([ORIGIN.lat, ORIGIN.lon]);
+  pathCoords = [[ORIGIN.lat, ORIGIN.lon]];
+  path.setLatLngs(pathCoords);
+  map.setView([ORIGIN.lat, ORIGIN.lon], 18);
+}
+
+/* === DRONE UPDATE === */
+function updateDronePosition(lat,lon,hdg,alt,spd){
+
+  // Eğer veri yoksa ORIGIN kullan
+  if(!lat || !lon){
+    lat = ORIGIN.lat;
+    lon = ORIGIN.lon;
+  }
+
+  drone.setLatLng([lat,lon]);
+  drone.setIcon(mkDroneIcon(hdg));
+
+  pathCoords.push([lat,lon]);
+  if(pathCoords.length>100) pathCoords.shift();
+  path.setLatLngs(pathCoords);
+
+  document.getElementById('lat').textContent=lat.toFixed(5);
+  document.getElementById('lon').textContent=lon.toFixed(5);
+  document.getElementById('alt').textContent=alt || 0;
+  document.getElementById('spd').textContent=spd || 0;
+}
+
+/* === DEBUG: HARİTA AÇILINCA RESET === */
+resetAllToOrigin();
+
+</script>
+</body></html>

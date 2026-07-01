@@ -1,0 +1,186 @@
+2026-04-28 13:20:43,543 [INFO] BURKUT-IHA: ========================================
+2026-04-28 13:20:43,543 [INFO] BURKUT-IHA: [1/5] MAVLink / Pixhawk...
+2026-04-28 13:20:43,543 [INFO] BURKUT-IHA: MAVLink bağlantısı deneniyor (1/3): /dev/ttyACM0
+2026-04-28 13:20:43,544 [ERROR] BURKUT-IHA: MAVLink bağlantı hatası: No module named 'serial'
+2026-04-28 13:20:45,545 [INFO] BURKUT-IHA: MAVLink bağlantısı deneniyor (2/3): /dev/ttyACM0
+2026-04-28 13:20:45,546 [ERROR] BURKUT-IHA: MAVLink bağlantı hatası: No module named 'serial'
+2026-04-28 13:20:47,547 [INFO] BURKUT-IHA: MAVLink bağlantısı deneniyor (3/3): /dev/ttyACM0
+2026-04-28 13:20:47,552 [ERROR] BURKUT-IHA: MAVLink bağlantı hatası: No module named 'serial'
+2026-04-28 13:20:49,553 [CRITICAL] BURKUT-IHA: ❌ Pixhawk bağlantısı 3 denemede kurulamadı!
+2026-04-28 13:20:49,553 [WARNING] BURKUT-IHA: MAVLink olmadan devam ediliyor
+2026-04-28 13:20:49,553 [INFO] BURKUT-IHA: [2/5] YOLO + Kamera...
+2026-04-28 13:20:49,553 [INFO] BURKUT-IHA: YOLO modeli yükleniyor: yolov8n.pt
+2026-04-28 13:20:49,687 [INFO] BURKUT-IHA: ✅ YOLO hazır
+2026-04-28 13:20:49,691 [ERROR] BURKUT-IHA: Kamera açılamadı: 0
+2026-04-28 13:20:49,691 [WARNING] BURKUT-IHA: YOLO olmadan devam ediliyor
+2026-04-28 13:20:49,691 [INFO] BURKUT-IHA: [3/5] Yarışma Sunucusu...
+2026-04-28 13:20:49,691 [INFO] BURKUT-IHA: Sunucuya bağlanılıyor: http://127.0.0.1:5000
+2026-04-28 13:20:49,696 [INFO] BURKUT-IHA: ✅ Sunucu bağlantısı kuruldu
+2026-04-28 13:20:49,697 [INFO] BURKUT-IHA: Telemetri gönderimi başladı (1 Hz)
+2026-04-28 13:20:49,697 [INFO] BURKUT-IHA: [4/5] Watchdog...
+2026-04-28 13:20:49,698 [CRITICAL] BURKUT-IHA: ⚠️  GPS/MAVLink verisi 1777371649.7s alınamadı!
+2026-04-28 13:20:49,698 [INFO] BURKUT-IHA: Watchdog başladı
+2026-04-28 13:20:49,699 [INFO] BURKUT-IHA: [5/5] Veri Logger...
+2026-04-28 13:20:49,701 [INFO] BURKUT-IHA: Veri kaydı başladı: ucus_kayitlari\ucus_20260428_132049.csv
+2026-04-28 13:20:49,701 [INFO] BURKUT-IHA: ========================================
+2026-04-28 13:20:49,701 [INFO] BURKUT-IHA: 📡 Telemetri #1 gönderildi – 2 takım
+2026-04-28 13:20:49,702 [INFO] BURKUT-IHA: ✅ Aktif: Telemetri, Watchdog, VeriLogger
+2026-04-28 13:20:49,702 [WARNING] BURKUT-IHA: ⚠️  Pasif: MAVLink, YOLO
+2026-04-28 13:20:49,702 [INFO] BURKUT-IHA: Sistem hazır – Ctrl+C ile durdur
+2026-04-28 13:20:49,702 [INFO] BURKUT-IHA: ========================================
+2026-04-28 13:20:50,701 [INFO] BURKUT-IHA: 📡 Telemetri #2 gönderildi – 2 takım
+2026-04-28 13:20:51,716 [INFO] BURKUT-IHA: 📡 Telemetri #3 gönderildi – 2 takım
+2026-04-28 13:20:52,718 [INFO] BURKUT-IHA: 📡 Telemetri #4 gönderildi – 2 takım
+2026-04-28 13:20:53,706 [INFO] BURKUT-IHA: 📡 Telemetri #5 gönderildi – 2 takım
+2026-04-28 13:20:54,729 [INFO] BURKUT-IHA: 📡 Telemetri #6 gönderildi – 2 takım
+2026-04-28 13:20:55,710 [INFO] BURKUT-IHA: 📡 Telemetri #7 gönderildi – 2 takım
+2026-04-28 13:20:56,712 [INFO] BURKUT-IHA: 📡 Telemetri #8 gönderildi – 2 takım
+2026-04-28 13:20:57,710 [INFO] BURKUT-IHA: 📡 Telemetri #9 gönderildi – 2 takım
+2026-04-28 13:20:58,711 [INFO] BURKUT-IHA: 📡 Telemetri #10 gönderildi – 2 takım
+2026-04-28 13:20:59,711 [INFO] BURKUT-IHA: 📡 Telemetri #11 gönderildi – 2 takım
+2026-04-28 13:21:00,759 [INFO] BURKUT-IHA: 📡 Telemetri #12 gönderildi – 2 takım
+2026-04-28 13:21:01,729 [INFO] BURKUT-IHA: 📡 Telemetri #13 gönderildi – 2 takım
+2026-04-28 13:21:02,739 [INFO] BURKUT-IHA: 📡 Telemetri #14 gönderildi – 2 takım
+2026-04-28 13:21:03,729 [INFO] BURKUT-IHA: 📡 Telemetri #15 gönderildi – 2 takım
+2026-04-28 13:21:04,728 [INFO] BURKUT-IHA: 📡 Telemetri #16 gönderildi – 2 takım
+2026-04-28 13:21:05,717 [INFO] BURKUT-IHA: 📡 Telemetri #17 gönderildi – 2 takım
+2026-04-28 13:21:06,740 [INFO] BURKUT-IHA: 📡 Telemetri #18 gönderildi – 2 takım
+2026-04-28 13:21:07,741 [INFO] BURKUT-IHA: 📡 Telemetri #19 gönderildi – 2 takım
+2026-04-28 13:21:08,716 [INFO] BURKUT-IHA: 📡 Telemetri #20 gönderildi – 2 takım
+2026-04-28 13:21:09,717 [INFO] BURKUT-IHA: 📡 Telemetri #21 gönderildi – 2 takım
+2026-04-28 13:21:10,737 [INFO] BURKUT-IHA: 📡 Telemetri #22 gönderildi – 2 takım
+2026-04-28 13:21:11,733 [INFO] BURKUT-IHA: 📡 Telemetri #23 gönderildi – 2 takım
+2026-04-28 13:21:12,748 [INFO] BURKUT-IHA: 📡 Telemetri #24 gönderildi – 2 takım
+2026-04-28 13:21:13,725 [INFO] BURKUT-IHA: 📡 Telemetri #25 gönderildi – 2 takım
+2026-04-28 13:21:14,727 [INFO] BURKUT-IHA: 📡 Telemetri #26 gönderildi – 2 takım
+2026-04-28 13:21:15,727 [INFO] BURKUT-IHA: 📡 Telemetri #27 gönderildi – 2 takım
+2026-04-28 13:21:16,741 [INFO] BURKUT-IHA: 📡 Telemetri #28 gönderildi – 2 takım
+2026-04-28 13:21:17,726 [INFO] BURKUT-IHA: 📡 Telemetri #29 gönderildi – 2 takım
+2026-04-28 13:21:18,728 [INFO] BURKUT-IHA: 📡 Telemetri #30 gönderildi – 2 takım
+2026-04-28 13:21:19,730 [INFO] BURKUT-IHA: 📡 Telemetri #31 gönderildi – 2 takım
+2026-04-28 13:21:20,732 [INFO] BURKUT-IHA: 📡 Telemetri #32 gönderildi – 2 takım
+2026-04-28 13:21:21,733 [INFO] BURKUT-IHA: 📡 Telemetri #33 gönderildi – 2 takım
+2026-04-28 13:21:22,732 [INFO] BURKUT-IHA: 📡 Telemetri #34 gönderildi – 2 takım
+2026-04-28 13:21:23,733 [INFO] BURKUT-IHA: 📡 Telemetri #35 gönderildi – 2 takım
+2026-04-28 13:21:24,733 [INFO] BURKUT-IHA: 📡 Telemetri #36 gönderildi – 2 takım
+2026-04-28 13:21:25,736 [INFO] BURKUT-IHA: 📡 Telemetri #37 gönderildi – 2 takım
+2026-04-28 13:21:26,738 [INFO] BURKUT-IHA: 📡 Telemetri #38 gönderildi – 2 takım
+2026-04-28 13:21:27,750 [INFO] BURKUT-IHA: 📡 Telemetri #39 gönderildi – 2 takım
+2026-04-28 13:21:28,737 [INFO] BURKUT-IHA: 📡 Telemetri #40 gönderildi – 2 takım
+2026-04-28 13:21:29,751 [INFO] BURKUT-IHA: 📡 Telemetri #41 gönderildi – 2 takım
+2026-04-28 13:21:30,738 [INFO] BURKUT-IHA: 📡 Telemetri #42 gönderildi – 2 takım
+2026-04-28 13:21:31,740 [INFO] BURKUT-IHA: 📡 Telemetri #43 gönderildi – 2 takım
+2026-04-28 13:21:32,753 [INFO] BURKUT-IHA: 📡 Telemetri #44 gönderildi – 2 takım
+2026-04-28 13:21:33,764 [INFO] BURKUT-IHA: 📡 Telemetri #45 gönderildi – 2 takım
+2026-04-28 13:21:34,762 [INFO] BURKUT-IHA: 📡 Telemetri #46 gönderildi – 2 takım
+2026-04-28 13:21:35,764 [INFO] BURKUT-IHA: 📡 Telemetri #47 gönderildi – 2 takım
+2026-04-28 13:21:36,743 [INFO] BURKUT-IHA: 📡 Telemetri #48 gönderildi – 2 takım
+2026-04-28 13:21:37,745 [INFO] BURKUT-IHA: 📡 Telemetri #49 gönderildi – 2 takım
+2026-04-28 13:21:38,765 [INFO] BURKUT-IHA: 📡 Telemetri #50 gönderildi – 2 takım
+2026-04-28 13:21:39,761 [INFO] BURKUT-IHA: 📡 Telemetri #51 gönderildi – 2 takım
+2026-04-28 13:21:40,763 [INFO] BURKUT-IHA: 📡 Telemetri #52 gönderildi – 2 takım
+2026-04-28 13:21:41,757 [INFO] BURKUT-IHA: 📡 Telemetri #53 gönderildi – 2 takım
+2026-04-28 13:21:42,751 [INFO] BURKUT-IHA: 📡 Telemetri #54 gönderildi – 2 takım
+2026-04-28 13:21:43,768 [INFO] BURKUT-IHA: 📡 Telemetri #55 gönderildi – 2 takım
+2026-04-28 13:21:44,767 [INFO] BURKUT-IHA: 📡 Telemetri #56 gönderildi – 2 takım
+2026-04-28 13:21:45,763 [INFO] BURKUT-IHA: 📡 Telemetri #57 gönderildi – 2 takım
+2026-04-28 13:21:46,775 [INFO] BURKUT-IHA: 📡 Telemetri #58 gönderildi – 2 takım
+2026-04-28 13:21:47,776 [INFO] BURKUT-IHA: 📡 Telemetri #59 gönderildi – 2 takım
+2026-04-28 13:21:48,777 [INFO] BURKUT-IHA: 📡 Telemetri #60 gönderildi – 2 takım
+2026-04-28 13:21:49,769 [INFO] BURKUT-IHA: 📡 Telemetri #61 gönderildi – 2 takım
+2026-04-28 13:21:50,781 [INFO] BURKUT-IHA: 📡 Telemetri #62 gönderildi – 2 takım
+2026-04-28 13:21:51,777 [INFO] BURKUT-IHA: 📡 Telemetri #63 gönderildi – 2 takım
+2026-04-28 13:21:52,779 [INFO] BURKUT-IHA: 📡 Telemetri #64 gönderildi – 2 takım
+2026-04-28 13:21:53,762 [INFO] BURKUT-IHA: 📡 Telemetri #65 gönderildi – 2 takım
+2026-04-28 13:21:54,763 [INFO] BURKUT-IHA: 📡 Telemetri #66 gönderildi – 2 takım
+2026-04-28 13:21:55,774 [INFO] BURKUT-IHA: 📡 Telemetri #67 gönderildi – 2 takım
+2026-04-28 13:21:56,789 [INFO] BURKUT-IHA: 📡 Telemetri #68 gönderildi – 2 takım
+2026-04-28 13:21:57,789 [INFO] BURKUT-IHA: 📡 Telemetri #69 gönderildi – 2 takım
+2026-04-28 13:21:58,782 [INFO] BURKUT-IHA: 📡 Telemetri #70 gönderildi – 2 takım
+2026-04-28 13:21:59,761 [INFO] BURKUT-IHA: 📡 Telemetri #71 gönderildi – 2 takım
+2026-04-28 13:22:00,782 [INFO] BURKUT-IHA: 📡 Telemetri #72 gönderildi – 2 takım
+2026-04-28 13:22:01,763 [INFO] BURKUT-IHA: 📡 Telemetri #73 gönderildi – 2 takım
+2026-04-28 13:22:02,764 [INFO] BURKUT-IHA: 📡 Telemetri #74 gönderildi – 2 takım
+2026-04-28 13:22:03,787 [INFO] BURKUT-IHA: 📡 Telemetri #75 gönderildi – 2 takım
+2026-04-28 13:22:04,782 [INFO] BURKUT-IHA: 📡 Telemetri #76 gönderildi – 2 takım
+2026-04-28 13:22:05,781 [INFO] BURKUT-IHA: 📡 Telemetri #77 gönderildi – 2 takım
+2026-04-28 13:22:06,786 [INFO] BURKUT-IHA: 📡 Telemetri #78 gönderildi – 2 takım
+2026-04-28 13:22:07,768 [INFO] BURKUT-IHA: 📡 Telemetri #79 gönderildi – 2 takım
+2026-04-28 13:22:08,771 [INFO] BURKUT-IHA: 📡 Telemetri #80 gönderildi – 2 takım
+2026-04-28 13:22:09,795 [INFO] BURKUT-IHA: 📡 Telemetri #81 gönderildi – 2 takım
+2026-04-28 13:22:10,770 [INFO] BURKUT-IHA: 📡 Telemetri #82 gönderildi – 2 takım
+2026-04-28 13:22:11,772 [INFO] BURKUT-IHA: 📡 Telemetri #83 gönderildi – 2 takım
+2026-04-28 13:22:12,777 [INFO] BURKUT-IHA: 📡 Telemetri #84 gönderildi – 2 takım
+2026-04-28 13:22:13,774 [INFO] BURKUT-IHA: 📡 Telemetri #85 gönderildi – 2 takım
+2026-04-28 13:22:14,780 [INFO] BURKUT-IHA: 📡 Telemetri #86 gönderildi – 2 takım
+2026-04-28 13:22:15,794 [INFO] BURKUT-IHA: 📡 Telemetri #87 gönderildi – 2 takım
+2026-04-28 13:22:16,796 [INFO] BURKUT-IHA: 📡 Telemetri #88 gönderildi – 2 takım
+2026-04-28 13:22:17,775 [INFO] BURKUT-IHA: 📡 Telemetri #89 gönderildi – 2 takım
+2026-04-28 13:22:18,776 [INFO] BURKUT-IHA: 📡 Telemetri #90 gönderildi – 2 takım
+2026-04-28 13:22:19,777 [INFO] BURKUT-IHA: 📡 Telemetri #91 gönderildi – 2 takım
+2026-04-28 13:22:20,797 [INFO] BURKUT-IHA: 📡 Telemetri #92 gönderildi – 2 takım
+2026-04-28 13:22:21,797 [INFO] BURKUT-IHA: 📡 Telemetri #93 gönderildi – 2 takım
+2026-04-28 13:22:22,791 [INFO] BURKUT-IHA: 📡 Telemetri #94 gönderildi – 2 takım
+2026-04-28 13:22:23,797 [INFO] BURKUT-IHA: 📡 Telemetri #95 gönderildi – 2 takım
+2026-04-28 13:22:24,796 [INFO] BURKUT-IHA: 📡 Telemetri #96 gönderildi – 2 takım
+2026-04-28 13:22:25,802 [INFO] BURKUT-IHA: 📡 Telemetri #97 gönderildi – 2 takım
+2026-04-28 13:22:26,800 [INFO] BURKUT-IHA: 📡 Telemetri #98 gönderildi – 2 takım
+2026-04-28 13:22:27,785 [INFO] BURKUT-IHA: 📡 Telemetri #99 gönderildi – 2 takım
+2026-04-28 13:22:28,804 [INFO] BURKUT-IHA: 📡 Telemetri #100 gönderildi – 2 takım
+2026-04-28 13:22:29,810 [INFO] BURKUT-IHA: 📡 Telemetri #101 gönderildi – 2 takım
+2026-04-28 13:22:30,787 [INFO] BURKUT-IHA: 📡 Telemetri #102 gönderildi – 2 takım
+2026-04-28 13:22:31,788 [INFO] BURKUT-IHA: 📡 Telemetri #103 gönderildi – 2 takım
+2026-04-28 13:22:32,801 [INFO] BURKUT-IHA: 📡 Telemetri #104 gönderildi – 2 takım
+2026-04-28 13:22:33,815 [INFO] BURKUT-IHA: 📡 Telemetri #105 gönderildi – 2 takım
+2026-04-28 13:22:34,810 [INFO] BURKUT-IHA: 📡 Telemetri #106 gönderildi – 2 takım
+2026-04-28 13:22:35,791 [INFO] BURKUT-IHA: 📡 Telemetri #107 gönderildi – 2 takım
+2026-04-28 13:22:36,790 [INFO] BURKUT-IHA: 📡 Telemetri #108 gönderildi – 2 takım
+2026-04-28 13:22:37,802 [INFO] BURKUT-IHA: 📡 Telemetri #109 gönderildi – 2 takım
+2026-04-28 13:22:38,791 [INFO] BURKUT-IHA: 📡 Telemetri #110 gönderildi – 2 takım
+2026-04-28 13:22:39,792 [INFO] BURKUT-IHA: 📡 Telemetri #111 gönderildi – 2 takım
+2026-04-28 13:22:40,792 [INFO] BURKUT-IHA: 📡 Telemetri #112 gönderildi – 2 takım
+2026-04-28 13:22:41,794 [INFO] BURKUT-IHA: 📡 Telemetri #113 gönderildi – 2 takım
+2026-04-28 13:22:42,795 [INFO] BURKUT-IHA: 📡 Telemetri #114 gönderildi – 2 takım
+2026-04-28 13:22:43,795 [INFO] BURKUT-IHA: 📡 Telemetri #115 gönderildi – 2 takım
+2026-04-28 13:22:44,796 [INFO] BURKUT-IHA: 📡 Telemetri #116 gönderildi – 2 takım
+2026-04-28 13:22:45,797 [INFO] BURKUT-IHA: 📡 Telemetri #117 gönderildi – 2 takım
+2026-04-28 13:22:46,798 [INFO] BURKUT-IHA: 📡 Telemetri #118 gönderildi – 2 takım
+2026-04-28 13:22:47,799 [INFO] BURKUT-IHA: 📡 Telemetri #119 gönderildi – 2 takım
+2026-04-28 13:22:48,802 [INFO] BURKUT-IHA: 📡 Telemetri #120 gönderildi – 2 takım
+2026-04-28 13:22:49,804 [INFO] BURKUT-IHA: 📡 Telemetri #121 gönderildi – 2 takım
+2026-04-28 13:22:50,802 [INFO] BURKUT-IHA: 📡 Telemetri #122 gönderildi – 2 takım
+2026-04-28 13:22:51,802 [INFO] BURKUT-IHA: 📡 Telemetri #123 gönderildi – 2 takım
+2026-04-28 13:22:52,803 [INFO] BURKUT-IHA: 📡 Telemetri #124 gönderildi – 2 takım
+2026-04-28 13:22:53,814 [INFO] BURKUT-IHA: 📡 Telemetri #125 gönderildi – 2 takım
+2026-04-28 13:22:54,827 [INFO] BURKUT-IHA: 📡 Telemetri #126 gönderildi – 2 takım
+2026-04-28 13:22:55,806 [INFO] BURKUT-IHA: 📡 Telemetri #127 gönderildi – 2 takım
+2026-04-28 13:22:56,814 [INFO] BURKUT-IHA: 📡 Telemetri #128 gönderildi – 2 takım
+2026-04-28 13:22:57,805 [INFO] BURKUT-IHA: 📡 Telemetri #129 gönderildi – 2 takım
+2026-04-28 13:22:58,824 [INFO] BURKUT-IHA: 📡 Telemetri #130 gönderildi – 2 takım
+2026-04-28 13:22:59,807 [INFO] BURKUT-IHA: 📡 Telemetri #131 gönderildi – 2 takım
+2026-04-28 13:23:00,809 [INFO] BURKUT-IHA: 📡 Telemetri #132 gönderildi – 2 takım
+2026-04-28 13:23:01,810 [INFO] BURKUT-IHA: 📡 Telemetri #133 gönderildi – 2 takım
+2026-04-28 13:23:02,828 [INFO] BURKUT-IHA: 📡 Telemetri #134 gönderildi – 2 takım
+2026-04-28 13:23:03,824 [INFO] BURKUT-IHA: 📡 Telemetri #135 gönderildi – 2 takım
+2026-04-28 13:23:04,838 [INFO] BURKUT-IHA: 📡 Telemetri #136 gönderildi – 2 takım
+2026-04-28 13:23:05,812 [INFO] BURKUT-IHA: 📡 Telemetri #137 gönderildi – 2 takım
+2026-04-28 13:23:06,816 [INFO] BURKUT-IHA: 📡 Telemetri #138 gönderildi – 2 takım
+2026-04-28 13:23:07,830 [INFO] BURKUT-IHA: 📡 Telemetri #139 gönderildi – 2 takım
+2026-04-28 13:23:08,815 [INFO] BURKUT-IHA: 📡 Telemetri #140 gönderildi – 2 takım
+2026-04-28 13:23:09,839 [INFO] BURKUT-IHA: 📡 Telemetri #141 gönderildi – 2 takım
+2026-04-28 13:23:10,842 [INFO] BURKUT-IHA: 📡 Telemetri #142 gönderildi – 2 takım
+2026-04-28 13:23:11,820 [INFO] BURKUT-IHA: 📡 Telemetri #143 gönderildi – 2 takım
+2026-04-28 13:23:12,836 [INFO] BURKUT-IHA: 📡 Telemetri #144 gönderildi – 2 takım
+2026-04-28 13:23:13,823 [INFO] BURKUT-IHA: 📡 Telemetri #145 gönderildi – 2 takım
+2026-04-28 13:23:14,835 [INFO] BURKUT-IHA: 📡 Telemetri #146 gönderildi – 2 takım
+2026-04-28 13:23:15,847 [INFO] BURKUT-IHA: 📡 Telemetri #147 gönderildi – 2 takım
+2026-04-28 13:23:16,845 [INFO] BURKUT-IHA: 📡 Telemetri #148 gönderildi – 2 takım
+2026-04-28 13:23:17,825 [INFO] BURKUT-IHA: 📡 Telemetri #149 gönderildi – 2 takım
+2026-04-28 13:23:18,826 [INFO] BURKUT-IHA: 📡 Telemetri #150 gönderildi – 2 takım
+2026-04-28 13:23:19,848 [INFO] BURKUT-IHA: 📡 Telemetri #151 gönderildi – 2 takım
+2026-04-28 13:23:20,847 [INFO] BURKUT-IHA: 📡 Telemetri #152 gönderildi – 2 takım
+2026-04-28 13:23:21,841 [INFO] BURKUT-IHA: 📡 Telemetri #153 gönderildi – 2 takım
+2026-04-28 13:23:22,829 [INFO] BURKUT-IHA: 📡 Telemetri #154 gönderildi – 2 takım
+2026-04-28 13:23:23,831 [INFO] BURKUT-IHA: 📡 Telemetri #155 gönderildi – 2 takım
+2026-04-28 13:23:24,833 [INFO] BURKUT-IHA: 📡 Telemetri #156 gönderildi – 2 takım
+2026-04-28 13:23:25,833 [INFO] BURKUT-IHA: 📡 Telemetri #157 gönderildi – 2 takım
